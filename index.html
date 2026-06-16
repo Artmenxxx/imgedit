@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title></title>
+</head>
+<body>
+    <!-- Header with buttons -->
+    <header class="container-fluid">
+        <nav>
+            <ul>
+                <li>
+                    <input type="number" id="Zoom" value="100" min="10" max="200" step="1">
+                </li>
+                <li>
+                    <button id="importBtn">Import</button>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                </li>
+                <li>
+                    <button data-bs-toggle="modal" data-bs-target="#ExportFormatsModal">Export</button>
+                    <output id="downloadLink" style="display: none;"></output>
+                </li>
+                <li>
+                    <button id="rotateLeft">Rotate left</button>
+                </li>
+                <li>
+                    <button id="rotateRight">Rotate right</button>
+                </li>
+                <li>
+                    <button id="flipV">Flip vertical</button>
+                </li>
+                <li>
+                    <button id="flipH">Flip horizontal</button>
+                </li>
+                <li>
+                    <button data-bs-toggle="modal" data-bs-target="#InfoModal">Info</button>
+                </li>
+
+            </ul>
+        </nav>
+    </header>
+    <div class="line"></div>
+    <!-- Main content area with import image-->
+    <main>
+        <div id="canvas-container">
+            <canvas id="canvas"></canvas>
+        </div>
+    </main>
+    <!-- Footer -->
+     <div class="line"></div>
+    <footer>
+        
+    </footer>
+    
+    <!-- Modal Info-->
+    <div class="modal fade" id="InfoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header position-relative">
+        <h1 class="infoModalLabel fs-4 position-absolute start-50 translate-middle-x">
+            Info
+        </h1>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal"></button>
+        </div>
+      <div class="modal-body modal-info">
+        <p>Function program</p>
+        <p>Rotate: 360*</p>
+        <p>Mirror</p>
+        <p>Flip</p>
+        <p>Import: import from PC</p>
+        <p>Export: export image with format to pc</p>
+        <p>Author: Turdiev</p>
+        <p>Year: 2026</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+    <!-- Modal Export Formats-->
+     <div class="modal fade" id="ExportFormatsModal" tabindex="-1" aria-labelledby="exportModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header position-relative">
+        <h1 class="exportModalLabel fs-4 position-absolute start-50 translate-middle-x">
+            Export Formats
+        </h1>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal"></button>
+        </div>
+      <div class="modal-body modalexportformats">
+        <ul>
+            <li><button onclick="exportJPEG()">JPEG</button></li>
+            <li><button onclick="exportPNG()">PNG</button></li>
+            <li><button onclick="exportWEBP()">WEBP</button></li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="bootstrap/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script src="export_format.js"></script>
+</body>
+</html>
